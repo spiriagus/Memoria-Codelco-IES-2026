@@ -1,0 +1,14 @@
+# Entorno de Python (cada persona crea el suyo con: python -m venv .venv)
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Resultados que generan los notebooks
+graficos/
+*.xlsx
+~$*.xlsx
+
+# Documentos del proyecto (confidenciales, no se suben)
+*.pdf
+*.rar
+*.zip
