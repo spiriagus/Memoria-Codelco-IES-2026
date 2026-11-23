@@ -236,12 +236,14 @@ Los datos que cambian poco (casos de dureza, `n`, `n_p`, `a`, `X_P`, límites de
 - **En el notebook:**
   - tabla de inputs;
   - calibración del SAG;
-  - resultados y gráficos (a)–(f): energía, relación SAG–bolas, potencia, chancador de pebbles, efecto de P80_C y de P80_P.
+  - resultados y gráficos (a)–(f): energía, relación SAG–bolas, potencia, chancador de pebbles, efecto de P80_C y de P80_P;
+  - tabla de escenarios (al guardar cada corrida): una fila por corrida.
 - **En el Excel:**
   - *Guía - Sistema de ecuaciones*;
   - *Calibración SAG*;
   - una hoja *Mapa* (MODO 0) o *Prueba* (MODO 1) por corrida;
   - *Comparación pruebas*;
+  - *Escenarios*: una fila por corrida (cada mapa con su óptimo, cada prueba con su punto). Trae los P80 asumidos (`F80_C`, `P80_C`, `P80_S`, `P80_P`, `P80_B`), los P80 intermedios calculados (`F80_P`, `T80`, `F80_B`) y los otros valores asumidos (dureza, `Mia`, `BWi`, `CWi`, `F_CAL`, `K`, `n`, `n_p`, `a`, `X_P`, `Q` y los supuestos del modelo). En amarillo, lo que cambió respecto de la corrida anterior;
   - *Objetivos simulador*: el punto a simular, la distribución de energía por equipo, la sensibilidad y una columna para anotar el resultado del simulador;
   - *Comparación durezas*.
 - **En `graficos/`:** las imágenes de los gráficos de cada mapa.
