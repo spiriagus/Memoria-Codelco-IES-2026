@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" width="1100" height="650" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Circuito SABC-A: dónde va cada variable</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4d4d4d"/>
+    </marker>
+    <pattern id="malla" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9a9a9a" stroke-width="1.2"/>
+    </pattern>
+    <style>
+      .eq     { fill: #f3f3f3; stroke: #4d4d4d; stroke-width: 1.6; }
+      .linea  { fill: none; stroke: #4d4d4d; stroke-width: 1.8; marker-end: url(#flecha); }
+      .titulo { fill: #222222; font-size: 19px; font-weight: 700; }
+      .nombre { fill: #222222; font-size: 14px; font-weight: 700; }
+      .gl     { fill: #c55a11; font-size: 14px; font-weight: 700; }
+      .inc    { fill: #1f4e79; font-size: 13.5px; font-weight: 700; }
+      .dato   { fill: #5f5f5f; font-size: 12.5px; }
+      .datob  { fill: #5f5f5f; font-size: 12.5px; font-weight: 700; }
+      .param  { fill: #6f6f6f; font-size: 11.5px; }
+      .ley    { fill: #333333; font-size: 12.5px; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="650" fill="#ffffff"/>
+  <text x="20" y="36" class="titulo">Circuito SABC-A: dónde va cada variable</text>
+
+  <!-- ===================== Chancador primario ===================== -->
+  <path d="M110,58 V122" class="linea"/>
+  <text x="122" y="84" class="dato">ROM</text>
+  <text x="122" y="100" class="datob">F80_C</text>
+  <polygon points="60,126 160,126 135,193 85,193" class="eq"/>
+  <text x="110" y="165" text-anchor="middle" class="inc">W_C</text>
+  <text x="172" y="150" class="nombre">Chancador primario</text>
+  <text x="172" y="166" class="param">Bond: CWi</text>
+
+  <!-- Producto del primario → SAG -->
+  <path d="M110,193 V262 H286" class="linea"/>
+  <text x="198" y="253" text-anchor="middle" class="gl">P80_C</text>
+  <text x="198" y="280" text-anchor="middle" class="dato"><tspan class="datob">Q</tspan> · alimentación fresca</text>
+
+  <!-- ===================== Molino SAG ===================== -->
+  <rect x="290" y="207" width="200" height="110" rx="24" class="eq"/>
+  <line x1="478" y1="224" x2="478" y2="300" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="388" y="250" text-anchor="middle" class="nombre">Molino SAG</text>
+  <text x="388" y="270" text-anchor="middle" class="inc">W_S</text>
+  <text x="388" y="292" text-anchor="middle" class="param">Morrell: Mia · K · F_CAL</text>
+  <text x="388" y="337" text-anchor="middle" class="dato">parrilla (pebble port): <tspan class="datob">X_P</tspan></text>
+
+  <!-- Descarga del SAG → trommel -->
+  <path d="M490,262 H512 V352 H526" class="linea"/>
+  <text x="520" y="296" class="gl">P80_S</text>
+  <text x="520" y="312" class="param">descarga</text>
+
+  <!-- ===================== Trommel ===================== -->
+  <rect x="528" y="334" width="85" height="36" fill="#ffffff"/>
+  <rect x="528" y="334" width="85" height="36" fill="url(#malla)" stroke="#4d4d4d" stroke-width="1.6"/>
+  <text x="505" y="374" text-anchor="end" class="nombre">Trommel</text>
+  <text x="505" y="390" text-anchor="end" class="dato">abertura: <tspan class="datob">a</tspan></text>
+
+  <!-- Sobretamaño → chancador de pebbles -->
+  <path d="M613,352 H625 V172 H691" class="linea"/>
+  <text x="684" y="147" text-anchor="end" class="param">sobretamaño (pebbles)</text>
+  <text x="684" y="163" text-anchor="end" class="inc">R · F80_P</text>
+
+  <!-- ===================== Chancador de pebbles ===================== -->
+  <polygon points="705,140 745,140 765,205 685,205" class="eq"/>
+  <text x="725" y="182" text-anchor="middle" class="inc">W_P</text>
+  <text x="778" y="160" class="nombre">Chancador</text>
+  <text x="778" y="176" class="nombre">de pebbles</text>
+  <text x="778" y="192" class="param">Bond: CWi_p</text>
+
+  <!-- Pebbles chancados → vuelven al SAG (carga recirculante) -->
+  <path d="M725,140 V70 H388 V203" class="linea"/>
+  <text x="556" y="62" text-anchor="middle" class="gl">P80_P</text>
+  <text x="556" y="88" text-anchor="middle" class="param">pebbles chancados: vuelven al SAG</text>
+  <text x="556" y="104" text-anchor="middle" class="inc">R = r · Q / (1 − r)</text>
+
+  <!-- Bajo tamaño → cajón -->
+  <path d="M570,370 V470 H618 V500" class="linea"/>
+  <text x="562" y="418" text-anchor="end" class="inc">T80 = F80_B</text>
+  <text x="562" y="434" text-anchor="end" class="dato">Q</text>
+  <text x="562" y="450" text-anchor="end" class="param">bajo tamaño</text>
+
+  <!-- ===================== Circuito de bolas (línea punteada) ===================== -->
+  <path d="M638,228 H1080 V618 H592 V458 H638 Z" fill="none" stroke="#1f4e79" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="1070" y="244" text-anchor="end" class="param" fill="#1f4e79">Circuito de bolas</text>
+
+  <!-- Molino de bolas -->
+  <rect x="670" y="385" width="160" height="60" rx="16" class="eq"/>
+  <text x="750" y="406" text-anchor="middle" class="nombre">Molino de bolas</text>
+  <text x="750" y="423" text-anchor="middle" class="inc">W_B</text>
+  <text x="750" y="439" text-anchor="middle" class="param">Bond: BWi · EF3 · EF4</text>
+
+  <!-- Descarga del molino de bolas → cajón -->
+  <path d="M670,415 H652 V500" class="linea"/>
+
+  <!-- Cajón -->
+  <path d="M600,504 V548 H670 V504" class="eq"/>
+  <text x="635" y="532" text-anchor="middle" class="nombre" style="font-size:12px">Cajón</text>
+
+  <!-- Cajón → hidrociclón -->
+  <path d="M635,548 V588 H975 V253 H924" class="linea"/>
+  <circle cx="635" cy="562" r="7" fill="#ffffff" stroke="#4d4d4d" stroke-width="1.6"/>
+  <text x="805" y="581" text-anchor="middle" class="param">alimentación a hidrociclones</text>
+
+  <!-- Hidrociclón -->
+  <rect x="880" y="243" width="40" height="20" class="eq"/>
+  <polygon points="880,263 920,263 904,318 896,318" class="eq"/>
+  <text x="985" y="292" class="nombre" style="font-size:12px">Hidrociclón</text>
+
+  <!-- Descarga del hidrociclón → molinos de bolas -->
+  <path d="M900,318 V415 H834" class="linea"/>
+  <text x="906" y="372" class="param">descarga</text>
+
+  <!-- Rebalse → producto final -->
+  <path d="M900,243 V108 H1084" class="linea"/>
+  <text x="992" y="84" text-anchor="middle" class="param">rebalse = producto final</text>
+  <text x="992" y="99" text-anchor="middle" class="dato"><tspan class="datob">P80_B</tspan> → flotación</text>
+
+  <text x="604" y="607" class="ley"><tspan class="inc" style="font-size:12.5px">F80_B = T80</tspan>: alimentación nueva = solo el bajo tamaño del trommel</text>
+
+  <!-- ===================== Leyenda ===================== -->
+  <text x="30" y="482" class="nombre">Cómo leer el diagrama</text>
+  <rect x="30" y="497" width="13" height="13" fill="#c55a11"/>
+  <text x="52" y="508" class="ley"><tspan font-weight="700">Grado de libertad</tspan> (lo eliges tú): P80_C · P80_S · P80_P</text>
+  <rect x="30" y="522" width="13" height="13" fill="#1f4e79"/>
+  <text x="52" y="533" class="ley"><tspan font-weight="700">Incógnita</tspan> (la resuelve el sistema):</text>
+  <text x="52" y="549" class="ley">r · R · F80_P · T80 = F80_B · W_C · W_S · W_P · W_B</text>
+  <rect x="30" y="563" width="13" height="13" fill="#6f6f6f"/>
+  <text x="52" y="574" class="ley"><tspan font-weight="700">Dato o parámetro</tspan> (fijo): F80_C · Q · X_P · a · P80_B</text>
+  <text x="52" y="590" class="ley">CWi · Mia · K · F_CAL · CWi_p · BWi · EF3</text>
+  <text x="30" y="616" class="ley">W_C, W_S, W_P, W_B: energía específica de cada equipo (kWh/t)</text>
+  <text x="30" y="636" class="ley">Energía total: <tspan font-weight="700">W_T = W_C + W_S + (R/Q) · W_P + W_B</tspan> (kWh/t de alimentación fresca)</text>
+</svg>

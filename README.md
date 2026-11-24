@@ -1,12 +1,19 @@
-# Distribución de energía en el circuito SABC-B
+# Distribución de energía en los circuitos SABC-A y SABC-B
 
-Notebook de Jupyter que calcula la **energía específica (kWh/t) y la potencia (kW) de cada equipo** del circuito de conminución **SABC-B** a partir de los **tamaños de transferencia** entre etapas. Los equipos son el chancador primario, el molino SAG, el chancador de pebbles y el molino de bolas.
+Notebooks de Jupyter que calculan la **energía específica (kWh/t) y la potencia (kW) de cada equipo** de un circuito de conminución SABC a partir de los **tamaños de transferencia** entre etapas. Los equipos son el chancador primario, el molino SAG, el chancador de pebbles y el molino de bolas.
 
-El circuito se plantea como un sistema de ecuaciones con **3 grados de libertad**: los tres tamaños de transferencia. El notebook los recorre y busca la combinación de **menor energía total**. Esa distribución de energía se verifica después en el simulador **IES** (Integrated Extraction Simulator).
+Hay un notebook por circuito. Los dos usan el mismo método, los mismos datos y la misma calibración; solo cambia **adónde van los pebbles chancados**:
+
+| Circuito | Pebbles chancados | Notebook |
+|---|---|---|
+| **SABC-A** | Vuelven al molino SAG (carga recirculante) | `SABC-A SE Distribución Energía.ipynb` |
+| **SABC-B** | Van a los molinos de bolas | `SABC-B SE Distribución Energía.ipynb` |
+
+Cada circuito se plantea como un sistema de ecuaciones con **3 grados de libertad**: los tres tamaños de transferencia. El notebook los recorre y busca la combinación de **menor energía total**. Esa distribución de energía se verifica después en el simulador **IES** (Integrated Extraction Simulator).
 
 Es parte de la memoria de título de Ingeniería Civil Química (Universidad Técnica Federico Santa María): *"Metodología para la evaluación de configuraciones de circuitos de conminución en etapa FEL 2B"*, desarrollada en Codelco VP–GIC.
 
-> ⚠️ **Confidencialidad.** La celda **0b** contiene datos de estudios previos del proyecto: pruebas piloto, simulaciones de referencia y fuentes. **No son de libre distribución.** Este repositorio debe mantenerse **privado**. No publiques ni compartas los datos sin autorización de Codelco VP.
+> ⚠️ **Confidencialidad.** La celda **0b** de cada notebook contiene datos de estudios previos del proyecto: pruebas piloto, simulaciones de referencia y fuentes. **No son de libre distribución.** Este repositorio debe mantenerse **privado**. No publiques ni compartas los datos sin autorización de Codelco VP.
 
 ---
 
@@ -14,18 +21,36 @@ Es parte de la memoria de título de Ingeniería Civil Química (Universidad Té
 
 | Archivo | Qué es |
 |---|---|
+| `SABC-A SE Distribución Energía.ipynb` | Notebook del circuito SABC-A |
 | `SABC-B SE Distribución Energía.ipynb` | Notebook del circuito SABC-B |
-| `imagenes/circuito_SABC-B.svg` | Diagrama del circuito con la ubicación de cada variable |
+| `imagenes/circuito_SABC-A.svg` | Diagrama del SABC-A con la ubicación de cada variable |
+| `imagenes/circuito_SABC-B.svg` | Diagrama del SABC-B con la ubicación de cada variable |
 | `README.md` | Este archivo |
 | `.gitignore` | Archivos que no se suben (entorno, resultados, documentos) |
 
-Al correr, el notebook genera estas salidas en la misma carpeta, que **no se suben** al repositorio:
-- `Resultados SABC-B SE Distribución Energía.xlsx`
-- la carpeta `graficos/`
+Al correr, cada notebook genera estas salidas en la misma carpeta, que **no se suben** al repositorio:
+
+| | SABC-A | SABC-B |
+|---|---|---|
+| Excel | `Resultados SABC-A SE Distribución Energía.xlsx` | `Resultados SABC-B SE Distribución Energía.xlsx` |
+| Gráficos | carpeta `graficos SABC-A/` | carpeta `graficos/` |
 
 ---
 
-## El circuito SABC-B
+## Los circuitos
+
+### SABC-A
+
+![Circuito SABC-A: dónde va cada variable](imagenes/circuito_SABC-A.svg)
+
+- El **chancador primario** recibe el mineral de la mina (ROM) y alimenta al **molino SAG**.
+- La descarga del SAG pasa por el **trommel** (abertura `a`):
+  - el **sobretamaño** (pebbles) va al **chancador de pebbles**, y los pebbles chancados **vuelven al SAG**. Forman una **carga recirculante** `R`, que se suma a la alimentación fresca;
+  - el **bajo tamaño** va al **cajón** de los hidrociclones. En régimen permanente, todo el mineral fresco sale por aquí.
+- Los molinos de bolas operan en **circuito inverso**, igual que en el SABC-B. El rebalse de los hidrociclones es el producto final.
+- La alimentación nueva al circuito de bolas es **solo el bajo tamaño** del trommel: `F80_B = T80`.
+
+### SABC-B
 
 ![Circuito SABC-B: dónde va cada variable](imagenes/circuito_SABC-B.svg)
 
@@ -36,11 +61,22 @@ Al correr, el notebook genera estas salidas en la misma carpeta, que **no se sub
 - Los molinos de bolas operan en **circuito inverso**: el cajón alimenta a los **hidrociclones**, su descarga va a los molinos de bolas y la descarga de los molinos vuelve al cajón. El **rebalse** de los hidrociclones es el producto final.
 - La línea punteada del diagrama marca el **circuito de bolas**. Para Bond, su alimentación nueva (`F80_B`) es la suma del bajo tamaño y los pebbles chancados, aunque en la planta entren por puntos distintos.
 
+### Qué cambia entre los dos
+
+| | SABC-A | SABC-B |
+|---|---|---|
+| Pebbles chancados | Vuelven al SAG | Van a los molinos de bolas |
+| Flujo al chancador de pebbles | `R = r·Q / (1 − r)` (carga recirculante) | `r·Q` |
+| Alimentación nueva a bolas (`F80_B`) | Solo bajo tamaño: `F80_B = T80` (fórmula cerrada) | Bajo tamaño + pebbles chancados (se despeja numéricamente) |
+| Techo del T80 | El trommel limita el T80 a `a·0,8^(1/n)` | — |
+| Opciones del panel que no aplican | `PEBBLES_MAS_DUROS`, `DEFINICION_T80_SAG` | — |
+| Límite operativo | Carga recirculante `R/Q` | Flujo de pebbles |
+
 ---
 
 ## Dónde va cada variable
 
-En el orden en que aparecen en el circuito:
+En el orden en que aparecen en el circuito. La columna **Ec.** indica la ecuación de cada notebook cuando cambia entre circuitos.
 
 | Variable | Dónde está en el circuito | Tipo | Se obtiene de |
 |---|---|---|---|
@@ -51,11 +87,12 @@ En el orden en que aparecen en el circuito:
 | `P80_S` | Descarga del SAG = alimentación al trommel | **Grado de libertad** | Panel |
 | `S_RR` | Forma de la curva de descarga del SAG (no aparece en el diagrama) | Incógnita | Ec. 0 |
 | `a` | Abertura del trommel | Dato | Sección 3 |
-| `r` | Fracción de la descarga del SAG que sale como sobretamaño (pebbles). Flujo: `Q_P = r · Q` | Incógnita | Ec. 1 |
+| `r` | Fracción de la descarga del SAG que sale como sobretamaño (pebbles) | Incógnita | Ec. 1 |
+| `R` | **Solo SABC-A.** Carga recirculante de pebbles que vuelve al SAG (t/h) | Incógnita | Ec. 3b (A) |
 | `F80_P` | Sobretamaño = alimentación al chancador de pebbles | Incógnita | Ec. 2 |
-| `P80_P` | Producto del chancador de pebbles: se junta con la descarga de los hidrociclones en la alimentación de los molinos de bolas | **Grado de libertad** | Panel |
-| `T80` | Bajo tamaño del trommel, que va al cajón de los hidrociclones | Incógnita | Ec. 3b |
-| `F80_B` | Alimentación nueva al circuito de bolas: bajo tamaño + pebbles chancados | Incógnita | Ec. 3 |
+| `P80_P` | Producto del chancador de pebbles. **A:** vuelve al SAG · **B:** va a los molinos de bolas | **Grado de libertad** | Panel |
+| `T80` | Bajo tamaño del trommel, que va al cajón de los hidrociclones | Incógnita | Ec. 3 (A) · Ec. 3b (B) |
+| `F80_B` | Alimentación nueva al circuito de bolas. **A:** igual a `T80` · **B:** bajo tamaño + pebbles chancados | Incógnita | Ec. 3 |
 | `P80_B` | Rebalse de los hidrociclones = producto final (va a flotación) | Dato | Sección 3 |
 | `W_C` | Chancador primario. Usa `CWi` | Incógnita | Ec. 4 |
 | `W_S` | Molino SAG. Usa `Mia`, `K` y `F_CAL` | Incógnita | Ec. 5 |
@@ -69,9 +106,9 @@ En el orden en que aparecen en el circuito:
 
 ## Sistema de ecuaciones
 
-Todos los tamaños están en µm y las energías en kWh/t. Cada ecuación es una función del notebook (sección 4): la Ec. 0 es `ec0_escala_descarga_sag`, la Ec. 1 es `ec1_fraccion_pebbles`, y así hasta la Ec. 7. La Ec. 3b es `ec_d80_bajo_tamano`.
+Todos los tamaños están en µm y las energías en kWh/t. Cada ecuación es una función del notebook (sección 4): la Ec. 0 es `ec0_escala_descarga_sag`, la Ec. 1 es `ec1_fraccion_pebbles`, y así hasta la Ec. 7. Las Ec. 0, 1, 2, 4, 5, 6 y 7 son iguales en los dos circuitos; la Ec. 3, la Ec. 3b y la energía total cambian.
 
-### Granulometrías y balance de masa
+### Granulometrías y balance de masa (común)
 
 La descarga del SAG es una Rosin–Rammler **truncada** en `X_P`. `RR(x)` es la fracción de la descarga que pasa bajo el tamaño `x`, con escala `S_RR` y pendiente `n`:
 
@@ -99,6 +136,24 @@ r = \frac{RR(X_P) - RR(a)}{RR(X_P)}
 F_{80,P} = S_{RR}\left[\frac{-\ln(1-y)}{\ln 5}\right]^{1/n}, \qquad y = RR(a) + 0{,}8\,\big[RR(X_P) - RR(a)\big]
 ```
 
+### Ec. 3 y 3b en el SABC-A
+
+**Ec. 3: T80 del SAG = alimentación nueva a bolas.** Es el D80 del bajo tamaño del trommel. Se obtiene con una fórmula cerrada, sin bisección:
+
+```math
+F_{80,B} = T_{80} = S_{RR}\left[\frac{-\ln\big(1 - 0{,}8\,RR(a)\big)}{\ln 5}\right]^{1/n}
+```
+
+Como el bajo tamaño no puede ser más grueso que `a`, el trommel pone un techo al T80: `T80 ≤ a·0,8^(1/n)`.
+
+**Ec. 3b: carga recirculante.** En régimen permanente todo el mineral fresco sale como bajo tamaño, $(1 - r)(Q + R) = Q$, así que:
+
+```math
+R = \frac{r\,Q}{1 - r}, \qquad Q_{SAG} = Q + R
+```
+
+### Ec. 3 y 3b en el SABC-B
+
 **Ec. 3: alimentación nueva al circuito de bolas.** Es la mezcla del bajo tamaño y los pebbles chancados. Los pebbles chancados siguen otra Rosin–Rammler, con P80 igual a `P80_P` y pendiente `n_p`. `F80_B` se despeja numéricamente:
 
 ```math
@@ -113,7 +168,7 @@ RR(T_{80}) = 0{,}8 \cdot RR(a) \quad\Longrightarrow\quad T_{80} = S_{RR}\left[\f
 
 Con `DEFINICION_T80_SAG = "mezcla"` (panel), el SAG se calcula hasta `F80_B` en vez de `T80`.
 
-### Energía de cada equipo
+### Energía de cada equipo (común)
 
 **Ec. 4: chancador primario (Bond).**
 
@@ -121,7 +176,7 @@ Con `DEFINICION_T80_SAG = "mezcla"` (panel), el SAG se calcula hasta `F80_B` en 
 W_C = 10\,CW_i\left(\frac{1}{\sqrt{P_{80,C}}} - \frac{1}{\sqrt{F_{80,C}}}\right)
 ```
 
-**Ec. 5: molino SAG (Morrell, calibrado con las pruebas piloto).**
+**Ec. 5: molino SAG (Morrell, calibrado con las pruebas piloto).** Por tonelada de alimentación fresca. En el SABC-A, la carga recirculante queda incluida en `K`, como en el método SMC estándar.
 
 ```math
 W_S = F_{CAL}\cdot K \cdot M_{ia}\cdot 4\left(T_{80}^{\,f(T_{80})} - P_{80,C}^{\,f(P_{80,C})}\right), \qquad f(x) = -\left(0{,}295 + \frac{x}{10^{6}}\right)
@@ -143,7 +198,7 @@ W_B = 10\,BW_{i,ef}\left(\frac{1}{\sqrt{P_{80,B}}} - \frac{1}{\sqrt{F_{80,B}}}\r
 
 Para la Ec. 7 se usan estos factores:
 
-**BWi efectivo.** Con `PEBBLES_MAS_DUROS = 1`, los pebbles son 10 % más duros. Con `0`, `BWi_ef = BWi`.
+**BWi efectivo (solo SABC-B).** Con `PEBBLES_MAS_DUROS = 1`, los pebbles son 10 % más duros. Con `0`, `BWi_ef = BWi`. En el SABC-A los pebbles no llegan a bolas, así que siempre `BWi_ef = BWi`.
 
 ```math
 BW_{i,ef} = BW_i\,(1 + 0{,}10\,r)
@@ -154,39 +209,41 @@ BW_{i,ef} = BW_i\,(1 + 0{,}10\,r)
 **EF4.** Corrección por sobretamaño (Rowland). Usa el Wi en kWh por tonelada corta:
 
 ```math
-W_{i,c} = \frac{BW_{i,ef}}{1{,}102}, \qquad F_0 = 4000\sqrt{\frac{13}{W_{i,c}}}, \qquad R = \frac{F_{80,B}}{P_{80,B}}
+W_{i,c} = \frac{BW_{i,ef}}{1{,}102}, \qquad F_0 = 4000\sqrt{\frac{13}{W_{i,c}}}, \qquad R_r = \frac{F_{80,B}}{P_{80,B}}
 ```
 
 ```math
-EF_4 = \begin{cases} 1 & \text{si } F_{80,B} \le F_0 \\[6pt] \dfrac{R + (W_{i,c} - 7)\,\dfrac{F_{80,B} - F_0}{F_0}}{R} & \text{si } F_{80,B} > F_0 \end{cases}
+EF_4 = \begin{cases} 1 & \text{si } F_{80,B} \le F_0 \\[6pt] \dfrac{R_r + (W_{i,c} - 7)\,\dfrac{F_{80,B} - F_0}{F_0}}{R_r} & \text{si } F_{80,B} > F_0 \end{cases}
 ```
+
+($R_r$ es la razón de reducción de Rowland; no confundir con la carga recirculante `R` del SABC-A.)
 
 ### Energía total y potencia
 
-```math
-W_T = W_C + W_S + r\,W_P + W_B
-```
+| | SABC-A | SABC-B |
+|---|---|---|
+| Energía total (kWh/t de alimentación fresca) | $W_T = W_C + W_S + \dfrac{R}{Q}\,W_P + W_B$ | $W_T = W_C + W_S + r\,W_P + W_B$ |
+| Potencia del chancador de pebbles | $P_P = W_P\,R$ | $P_P = r\,W_P\,Q$ |
 
-```math
-P_C = W_C\,Q \qquad P_S = W_S\,Q \qquad P_P = r\,W_P\,Q \qquad P_B = W_B\,Q \qquad P_T = W_T\,Q
-```
+En los dos: $P_C = W_C\,Q$, $P_S = W_S\,Q$, $P_B = W_B\,Q$ y $P_T = W_T\,Q$.
 
 ### Grados de libertad
 
-| | Cantidad | Cuáles |
+| | SABC-A | SABC-B |
 |---|---|---|
-| Incógnitas | 12 | P80_C, P80_S, P80_P, S_RR, r, F80_P, F80_B, T80, W_C, W_S, W_P, W_B |
-| Ecuaciones | 9 | Ec. 0, 1, 2, 3, 3b, 4, 5, 6 y 7 |
-| **Grados de libertad** | **3** | **P80_C, P80_S y P80_P** |
+| Incógnitas | 12: P80_C, P80_S, P80_P, S_RR, r, R, F80_P, T80 (= F80_B), W_C, W_S, W_P, W_B | 12: P80_C, P80_S, P80_P, S_RR, r, F80_P, F80_B, T80, W_C, W_S, W_P, W_B |
+| Ecuaciones | 9: Ec. 0, 1, 2, 3, 3b, 4, 5, 6 y 7 | 9: Ec. 0, 1, 2, 3, 3b, 4, 5, 6 y 7 |
+| **Grados de libertad** | **3: P80_C, P80_S y P80_P** | **3: P80_C, P80_S y P80_P** |
 
-Con `DEFINICION_T80_SAG = "mezcla"`, `T80` es igual a `F80_B` y no se necesita la Ec. 3b: quedan 11 incógnitas y 8 ecuaciones, y los grados de libertad siguen siendo 3.
+En el SABC-B, con `DEFINICION_T80_SAG = "mezcla"`, `T80` es igual a `F80_B` y no se necesita la Ec. 3b: quedan 11 incógnitas y 8 ecuaciones, y los grados de libertad siguen siendo 3.
 
 Un punto se marca **Válido = No** si `F80_P > P80_C` (los pebbles serían más gruesos que la alimentación al SAG) o si `P80_P ≥ F80_P` (el chancador de pebbles no reduciría tamaño).
 
 ### Búsqueda del óptimo (sección 9)
 
-- Busca los tres tamaños de mínima energía total. P80_C y P80_P se buscan dentro de los rangos de los chancadores. P80_S se busca dentro de la ventana operable: punto válido, T80 en la zona piloto y pebbles bajo el límite.
+- Busca los tres tamaños de mínima energía total. P80_C y P80_P se buscan dentro de los rangos de los chancadores. P80_S se busca dentro de la ventana operable: punto válido, T80 en la zona piloto y pebbles bajo el límite (en el SABC-A, carga recirculante `R/Q` ≤ `R_MAX_IES`).
 - Avisa si algún tamaño queda en el límite de su rango.
+- En el SABC-A, `P80_P` solo cambia `W_P`, así que su óptimo queda siempre en el límite superior del rango. Es una consecuencia del modelo, no una recomendación.
 
 ---
 
@@ -194,7 +251,7 @@ Un punto se marca **Válido = No** si `F80_P > P80_C` (los pebbles serían más 
 
 - Python 3.10 o superior (desarrollado con Python 3.15).
 - VS Code con las extensiones **Python** y **Jupyter**.
-- Librerías: `numpy`, `pandas`, `scipy`, `matplotlib`, `openpyxl`, `pillow`, `jinja2` e `ipykernel`. La celda 1 del notebook instala las que falten.
+- Librerías: `numpy`, `pandas`, `scipy`, `matplotlib`, `openpyxl`, `pillow`, `jinja2` e `ipykernel`. La celda 1 de cada notebook instala las que falten.
 
 ## Instalación (Windows)
 
@@ -218,12 +275,13 @@ Después abre la **carpeta** en VS Code (Archivo → Abrir carpeta), abre el not
    |---|---|
    | `MODO` | `0` = barrido completo (mapa) y búsqueda del óptimo · `1` = prueba manual (un punto) |
    | `DUREZA` | Caso de dureza: `"IES base"`, `"Diseño Worley"`, `"Manual"` o cualquier caso de `CASOS_DUREZA` (sección 3) |
-   | `PEBBLES_MAS_DUROS` | `0` = pebbles igual de duros que el mineral · `1` = 10 % más duros en el molino de bolas |
+   | `PEBBLES_MAS_DUROS` | **Solo SABC-B.** `0` = pebbles igual de duros que el mineral · `1` = 10 % más duros en el molino de bolas |
    | `P80_C_DISENO`, `P80_S_DISENO`, `P80_P_DISENO` | Diseño de referencia para comparar |
    | `P80_C_GL`, `P80_S_GL`, `P80_P_GL` | Tu prueba (MODO 1) |
    | `P80_S_MIN`, `P80_S_MAX`, `P80_S_PUNTOS` | Rango del barrido de P80_S |
    | `P80_C_CRITERIO`, `P80_P_CRITERIO`, `MARGEN_CHANCADORES` | Rangos de los chancadores |
-   | `DEFINICION_T80_SAG`, `CORRECCION_EF4`, `SENSIBILIDAD_MODELO` | Supuestos del modelo y su sensibilidad |
+   | `DEFINICION_T80_SAG` | **Solo SABC-B.** Supuesto sobre hasta dónde se calcula el SAG |
+   | `CORRECCION_EF4`, `SENSIBILIDAD_MODELO` | Supuestos del modelo y su sensibilidad |
    | `COMPARAR_DUREZAS`, `PASO_SENSIBILIDAD` | Comparación de durezas y tabla *Cómo se mueve la energía* |
    | `NOMBRE_HOJA` | Nombre propio para la hoja del Excel (opcional) |
 
@@ -236,7 +294,7 @@ Los datos que cambian poco (casos de dureza, `n`, `n_p`, `a`, `X_P`, límites de
 - **En el notebook:**
   - tabla de inputs;
   - calibración del SAG;
-  - resultados y gráficos (a)–(f): energía, relación SAG–bolas, potencia, chancador de pebbles, efecto de P80_C y de P80_P;
+  - resultados y gráficos: energía, relación SAG–bolas, potencia, chancador de pebbles, efecto de P80_C y de P80_P. El SABC-A muestra además la carga recirculante en el gráfico (d) y agrega la calibración del SAG (g) y un mapa de colores de la energía total (h); el SABC-B llega hasta (f);
   - tabla de escenarios (al guardar cada corrida): una fila por corrida.
 - **En el Excel:**
   - *Guía - Sistema de ecuaciones*;
@@ -246,11 +304,13 @@ Los datos que cambian poco (casos de dureza, `n`, `n_p`, `a`, `X_P`, límites de
   - *Escenarios*: una fila por corrida (cada mapa con su óptimo, cada prueba con su punto). Trae los P80 asumidos (`F80_C`, `P80_C`, `P80_S`, `P80_P`, `P80_B`), los P80 intermedios calculados (`F80_P`, `T80`, `F80_B`) y los otros valores asumidos (dureza, `Mia`, `BWi`, `CWi`, `F_CAL`, `K`, `n`, `n_p`, `a`, `X_P`, `Q` y los supuestos del modelo). En amarillo, lo que cambió respecto de la corrida anterior;
   - *Objetivos simulador*: el punto a simular, la distribución de energía por equipo, la sensibilidad y una columna para anotar el resultado del simulador;
   - *Comparación durezas*.
-- **En `graficos/`:** las imágenes de los gráficos de cada mapa.
+- **En la carpeta de gráficos** (`graficos SABC-A/` o `graficos/`): las imágenes de los gráficos de cada mapa.
 
 ---
 
 ## Supuestos y limitaciones
+
+**Comunes a los dos circuitos:**
 
 - El trommel corta perfecto en `a` (harnero ideal), así que el flujo a pebbles queda sobrestimado (del lado conservador).
 - Las pendientes de las granulometrías (`n`, `n_p`) vienen del diseño de referencia y se suponen constantes entre escenarios.
@@ -259,6 +319,13 @@ Los datos que cambian poco (casos de dureza, `n`, `n_p`, `a`, `X_P`, límites de
 - La dureza entra como un caso por corrida. La variabilidad del plan minero (LOM) se evalúa en IES.
 - **Zona piloto:** fuera del rango de T80 de las pruebas piloto, el modelo extrapola.
 - **Alertas:** pebbles sobre el límite o P80_C fuera de la base de datos del modelo SAG de IES. Solo informan, no invalidan el resultado.
+
+**Propios del SABC-A:**
+
+- El error del harnero ideal se amplifica, porque `R = r·Q/(1 − r)` crece más rápido que `r`.
+- El modelo no ve que el SAG también muele los pebbles chancados que vuelven: eso queda dentro de `K` y de la calibración. Por lo mismo, `P80_P` no cambia `W_S`, aunque en la planta pebbles chancados más finos aumentan la capacidad del SAG.
+- La descarga del SAG usa la misma pendiente `n` que el SABC-B; falta confirmar si la carga recirculante cambia la forma de la curva.
+- Los valores de diseño del panel (`_DISENO`) son provisorios: por ahora son los del SABC-B.
 
 ---
 
