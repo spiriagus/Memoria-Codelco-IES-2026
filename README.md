@@ -313,7 +313,7 @@ Los datos que cambian poco (durezas de los informes para comparar, `n`, `n_p`, `
   - *Calibración SAG*;
   - una hoja *Mapa* (MODO 0) o *Prueba* (MODO 1) por corrida;
   - *Comparación pruebas*;
-  - *Escenarios*: una fila por corrida (cada mapa con su óptimo, cada prueba con su punto). Trae los P80 asumidos (`F80_C`, `P80_C`, `P80_S`, `P80_P`, `P80_B`), los P80 intermedios calculados (`F80_P`, `T80`, `F80_B`) y los otros valores asumidos (dureza, `Mia`, `BWi`, `CWi`, `F_CAL`, `K`, `n`, `n_p`, `a`, `X_P`, `Q` y los supuestos del modelo). En amarillo, lo que cambió respecto de la corrida anterior;
+  - *Escenarios*: una fila por corrida (cada mapa con su óptimo, cada prueba con su punto). Trae los P80 asumidos (`F80_C`, `P80_C`, `P80_S`, `P80_P`, `P80_B`), los P80 intermedios calculados (`F80_P`, `T80`, `F80_B`), la energía de cada equipo (kWh/t, total y % del SAG y de las bolas) y los otros valores asumidos (dureza, `Mia`, `BWi`, `CWi`, `F_CAL`, `K`, `n`, `n_p`, `a`, `X_P`, `Q` y los supuestos del modelo). En amarillo, lo que cambió respecto de la corrida anterior;
   - *Objetivos simulador*: el punto a simular, la distribución de energía por equipo, la sensibilidad y una columna para anotar el resultado del simulador;
   - *Comparación durezas*.
 - **En la carpeta de gráficos** (`graficos SABC-A/` o `graficos/`): las imágenes de los gráficos de cada mapa.
