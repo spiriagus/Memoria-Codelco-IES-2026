@@ -283,7 +283,7 @@ Después abre la **carpeta** en VS Code (Archivo → Abrir carpeta), abre el not
    | Opción | Qué hace |
    |---|---|
    | `MODO` | `0` = barrido completo (mapa) y búsqueda del óptimo · `1` = prueba manual (un punto) |
-   | `DUREZA` | Caso de dureza: `"IES base"`, `"Diseño Worley"`, `"Manual"` o cualquier caso de `CASOS_DUREZA` (sección 3) |
+   | `DUREZA_MINERAL` | La dureza del mineral, que se escribe en cada estudio (Mia, o Axb y SG; BWi; SPI opcional). Es obligatoria: si falta un dato, el notebook se detiene. Los valores de los informes están en un cuadro antes del panel |
    | `PEBBLES_MAS_DUROS` | **Solo SABC-B.** `0` = pebbles igual de duros que el mineral · `1` = 10 % más duros en el molino de bolas |
    | `P80_C_DISENO`, `P80_S_DISENO`, `P80_P_DISENO` | Diseño de referencia para comparar |
    | `P80_C_GL`, `P80_S_GL`, `P80_P_GL` | Tu prueba (MODO 1) |
@@ -298,7 +298,7 @@ Después abre la **carpeta** en VS Code (Archivo → Abrir carpeta), abre el not
 
 3. Aprieta **Run All**.
 
-Los datos que cambian poco (casos de dureza, `n`, `n_p`, `a`, `X_P`, potencia disponible, límites de zonas) están en la **sección 3**. **Ojo con el BWi:** el modelo de bloques lo trae en kWh por tonelada corta; escríbelo en `BWi_tc` y se convierte solo. Los casos `LOM …` traen la dureza del plan minero por período. Los datos de estudios previos, que son opcionales, están en la **celda 0b**; ahí se elige también qué pruebas calibran `F_CAL` (`CALIBRACION_PILOTO`).
+Los datos que cambian poco (durezas de los informes para comparar, `n`, `n_p`, `a`, `X_P`, potencia disponible, límites de zonas) están en la **sección 3**. **Ojo con el BWi:** el modelo de bloques lo trae en kWh por tonelada corta; escríbelo en `BWi_tc` y se convierte solo. Los casos `LOM …` traen la dureza del plan minero por período. Los datos de estudios previos, que son opcionales, están en la **celda 0b**; ahí se elige también qué pruebas calibran `F_CAL` (`CALIBRACION_PILOTO`).
 
 ### Qué entrega
 
