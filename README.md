@@ -332,7 +332,7 @@ Los datos que cambian poco (durezas de los informes para comparar, `n`, `n_p`, `
 - La dureza entra como un caso por corrida. La variabilidad del plan minero (LOM) se evalúa en IES.
 - **Zona piloto:** fuera del rango de T80 de las pruebas piloto, el modelo extrapola.
 - **Alertas:** pebbles sobre el límite, P80_C fuera de la base de datos del modelo SAG de IES o potencia sobre la disponible (SAG 25,2 MW · bolas 41,8 MW). Solo informan, no invalidan el resultado.
-- **CWi:** no es de laboratorio. El proyecto usa el BWi de diseño (14,79 kWh/t) como índice de chancado; las estimaciones son 9–10 kWh/t (primario) y 6,3 kWh/t (pebbles).
+- **CWi:** no es de laboratorio. Si no se escribe en el panel, `CWi` y `CWi_p` se estiman con el Mic de los ensayos SMC (correlación Mic–DWi y ecuación de chancado de Morrell). Sin esos ensayos se usa el criterio de diseño (en RT, 14,79 kWh/t: el BWi de diseño).
 - **Mia** por correlación solo es confiable con Axb entre 48 y 62.
 
 **Propios del SABC-A:**
