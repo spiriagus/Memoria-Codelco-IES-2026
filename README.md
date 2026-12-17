@@ -73,7 +73,7 @@ Al correr, cada notebook genera estas salidas en la misma carpeta, que **no se s
 | Alimentación nueva a bolas (`F80_B`) | Solo bajo tamaño: `F80_B = T80` (fórmula cerrada) | Bajo tamaño + pebbles chancados (se despeja numéricamente) |
 | Techo del T80 | `a·0,8^(1/n)`, por el trommel. Aplica también a `F80_B`, que es igual al T80 | `a·0,8^(1/n)`, por el trommel. No aplica a `F80_B`, que incluye los pebbles |
 | Calibración del SAG | `F_CAL`, con las pruebas piloto SABC-A | `F_CAL_PILOTO` (pruebas SABC-A) × `FACTOR_SAG_B` |
-| Opciones del panel que no aplican | `PEBBLES_MAS_DUROS`, `DEFINICION_T80_SAG`, `FACTOR_SAG_B` | — |
+| Datos del panel que no se usan | `PEBBLES_MAS_DUROS`, `FACTOR_PEBBLES`, `DEFINICION_T80_SAG`, `FACTOR_SAG_B`, `n_p` | — |
 | Límite operativo | Carga recirculante `R/Q` | Flujo de pebbles |
 
 ---
@@ -278,13 +278,14 @@ Después abre la **carpeta** en VS Code (Archivo → Abrir carpeta), abre el not
 ## Uso
 
 1. **Cierra el Excel de resultados** si está abierto.
-2. Ajusta el **Panel de control (sección 0)**:
+2. Ajusta el **Panel de control (sección 0)**. Tiene **todos los datos de un solo número en una sola celda**, con la misma lista en los dos notebooks; cada dato dice si es obligatorio, opcional, informativo o si no se usa en el SABC-A. Justo debajo, un cuadro muestra qué falta; si falta algo obligatorio, el notebook se detiene ahí. Lo principal:
 
    | Opción | Qué hace |
    |---|---|
    | `MODO` | `0` = barrido completo (mapa) y búsqueda del óptimo · `1` = prueba manual (un punto) |
-   | `DUREZA_MINERAL` | La dureza del mineral, que se escribe en cada estudio (Mia, o Axb y SG; BWi; SPI opcional). Es obligatoria: si falta un dato, el notebook se detiene. Los valores de los informes están en un cuadro antes del panel |
+   | `DUREZA_MINERAL` | La dureza del mineral, que se escribe en cada estudio (Mia, o Axb y SG; BWi; SPI opcional). Es obligatoria. Los valores de los informes están en un cuadro antes del panel |
    | `PEBBLES_MAS_DUROS` | **Solo SABC-B.** `0` = pebbles igual de duros que el mineral · `1` = 10 % más duros en el molino de bolas |
+   | `Q`, `F80_C`, `P80_B`, `a`, `X_P`, `n`, `POTENCIA_DISPONIBLE`… | Datos de la planta. **Los actuales son de RT: para otra planta se cambian todos** |
    | `P80_C_DISENO`, `P80_S_DISENO`, `P80_P_DISENO` | Diseño de referencia para comparar |
    | `P80_C_GL`, `P80_S_GL`, `P80_P_GL` | Tu prueba (MODO 1) |
    | `P80_S_MIN`, `P80_S_MAX`, `P80_S_PUNTOS` | Rango del barrido de P80_S |
@@ -298,7 +299,7 @@ Después abre la **carpeta** en VS Code (Archivo → Abrir carpeta), abre el not
 
 3. Aprieta **Run All**.
 
-Los datos que cambian poco (durezas de los informes para comparar, `n`, `n_p`, `a`, `X_P`, potencia disponible, límites de zonas) están en la **sección 3**. **Ojo con el BWi:** el modelo de bloques lo trae en kWh por tonelada corta; escríbelo en `BWi_tc` y se convierte solo. Los casos `LOM …` traen la dureza del plan minero por período. Los datos de estudios previos, que son opcionales, están en la **celda 0b**; ahí se elige también qué pruebas calibran `F_CAL` (`CALIBRACION_PILOTO`).
+**Ojo con el BWi:** el modelo de bloques lo trae en kWh por tonelada corta; escríbelo en `BWi_tc` y se convierte solo. Los casos `LOM …` traen la dureza del plan minero por período. Las tablas largas (pruebas piloto, ensayos SMC, simulaciones de referencia, durezas de los informes) son opcionales y están en la **celda 0b**; ahí se elige también qué pruebas calibran `F_CAL` (`CALIBRACION_PILOTO`).
 
 ### Qué entrega
 
