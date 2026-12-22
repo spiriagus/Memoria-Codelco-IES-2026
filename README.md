@@ -15,7 +15,7 @@ Cada circuito se plantea como un sistema de ecuaciones con **3 grados de liberta
 
 Es parte de la memoria de título de Ingeniería Civil Química (Universidad Técnica Federico Santa María): *"Metodología para la evaluación de configuraciones de circuitos de conminución en etapa FEL 2B"*, desarrollada en Codelco VP–GIC.
 
-> ⚠️ **Confidencialidad.** La celda **0b** de cada notebook contiene datos de estudios previos del proyecto: pruebas piloto, simulaciones de referencia y fuentes. **No son de libre distribución.** Este repositorio debe mantenerse **privado**. No publiques ni compartas los datos sin autorización de Codelco VP.
+
 
 ---
 
