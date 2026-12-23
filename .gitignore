@@ -6,6 +6,8 @@ __pycache__/
 # Resultados que generan los notebooks
 graficos/
 graficos SABC-A/
+graficos SABC-A FEL2B/
+graficos SABC-B FEL2B/
 *.xlsx
 ~$*.xlsx
 
